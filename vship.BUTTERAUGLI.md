@@ -34,6 +34,6 @@ VideoNode
 
 ### gpu_id : integer (default = 0)
 
-This option allows to select the gpu to run vship on. It will perform the GPU Check functions as usual as described in the VshipError page
+This option allows to select the gpu to run vship on. It will perform the GPU Check functions as usual as described in the [Error Page](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
 
 
