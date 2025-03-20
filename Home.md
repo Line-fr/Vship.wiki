@@ -1,10 +1,12 @@
 ### Welcome to the wiki, here you can find several details about vship for developers!
 
-Butteraugli page:
+[Butteraugli](https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI)
 
-SSIMULACRA2 page:
+[SSIMULACRA2](https://github.com/Line-fr/Vship/wiki/vship.SSIMULACRA2)
 
-GpuInfo page:
+[GpuInfo](https://github.com/Line-fr/Vship/wiki/vship.GpuInfo)
+
+[Error Managment](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
 
 vship namespace: `vship`
 
