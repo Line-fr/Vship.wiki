@@ -1,4 +1,5 @@
 GpuInfo is special and the behaviour depends on whether or not an argument was given.
+The return value is always a string. But the content depends on the arguments
 
 The related code is in [gpuhelper.hpp](https://github.com/Line-fr/Vship/blob/main/src/util/gpuhelper.hpp)
 
