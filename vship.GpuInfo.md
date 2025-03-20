@@ -22,6 +22,8 @@ GPU 1: {GPU 1 Name}
 
 This case is what happens when one argument is given : `vship.GpuInfo(gpu_id = x)`
 
+Note that by default, HIP and CUDA will use GPU 0
+
 ### gpu_id : integer
 
 In that case, vship understands that you want more details about the GPU specified. The same as before, beware to manage [Errors](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment). This function can return 3 error types : `DeviceCountError`, `NoDeviceDetected` and `BadDeviceArgument`
