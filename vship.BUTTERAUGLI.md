@@ -5,7 +5,7 @@
 Name | Type | Required | Default
 --- | --- | --- | ---
 reference | `vapoursynth.VideoNode` | Yes
-distorted][wiki-distorted] | `vapoursynth.VideoNode` | Yes
+distorted | `vapoursynth.VideoNode` | Yes
 intensity_multiplier | `float` | No | `80`
 distmap | `int` (`0`-`1`) | No | `0`
 gpu_id | `int` | No | `0`
