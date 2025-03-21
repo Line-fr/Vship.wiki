@@ -60,8 +60,6 @@ Name | Type | Description
 
 ## Performance Discussion
 
-Butteraugli does not suffer from bottlenecks that [SSIMULACRA2][wiki-ssimulacra2] suffers from on CUDA and on ROCm versions earlier than 6.3.
-
 ### VRAM Consumption
 
 VRAM consumption can be calculated using the following: `34 * 4 * width * height` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height`.
