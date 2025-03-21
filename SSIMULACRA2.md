@@ -1,34 +1,33 @@
-## SSIMULACRA2 Arguments
+# SSIMULACRA2
 
-### reference : vnode
+## Arguments
 
-Reference clip to get the SSIMULACRA2 score to
+Name | Type | Required | Default
+--- | --- | --- | ---
+reference | `vapoursynth.VideoNode` | Yes
+distorted | `vapoursynth.VideoNode` | Yes
+gpu_id | `int` | No | `0`
 
-### distorted : vnode
+### reference
 
-Distorted clip to compare reference with.
-It must have the same length, the same width, the same height as the reference video.
+Reference clip to compare distorted clip to. Must be a [Vapoursynth VideoNode][vs-videonode].
 
-### gpu_id : integer (default = 0)
+### distorted
 
-This option allows to select the gpu to run vship on. It will perform the GPU Check functions as usual as described in the [Error Page](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
+Distorted clip to compare to reference clip with. It must be a [Vapoursynth VideoNode][vs-videonode] with the same length, width, and height as the reference clip.
 
-## SSIMULACRA2 return value
+### gpu_id
 
-The return value is a vnode corresponding to the distorted clip but with an extra prop:
+ID of the GPU to run VSHIP on. It will perform the GPU Check functions as described in the [Error Management][wiki-error-management] page.
 
-`_SSIMULACRA2`
+## SSIMULACRA2 Return Values
 
-Accessible using `frame.props` as usual. It simply gives the float SSIMULACRA2 score.
+The method will always return a [Vapoursynth VideoNode][vs-videonode] with the following property on each individual [VideoFrame][vs-videoframe]: `_SSIMULACRA2`
 
 ## Performance Discussion
 
-SSIMULACRA2 is not very intensive for the GPU and suffer from a weird dll related bottleneck on Cuda and ROCm < 6.3
+SSIMULACRA2 is not very computing intensive for the GPU and suffer from a weird library related bottleneck on Cuda and ROCm < 6.3
 
-Typical performance : 
+### VRAM Consumption
 
-On ROCm 6.3 : About `220` fps on high end GPU and `Unknown` fps on lower end GPU for 1080p. Or `45` fps on high end GPU for 4K
-
-On CUDA & ROCm < 6.3 : About `110` fps on high end GPU and `35` fps on lower end GPU for 1080p. Or `20` fps on high end GPU for 4K
-
-VRAM Consumption : `24 * 4 * width * height * 4/3` Bytes per vapoursynth threads (Plane_Buffer * sizeof(float) * width*height * scale_overhead)
+VRAM consumption can be calculated using the following: `24 * 4 * width * height * 4/3` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height * 4/3`.
