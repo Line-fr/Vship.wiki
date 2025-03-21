@@ -1,17 +1,24 @@
-### Welcome to the wiki, here you can find several details about vship for developers!
+### Vapoursynth-HIP
 
-[Butteraugli](https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI)
+Welcome to the Vapoursynth-HIP wiki, developers. Here you can find details on implementing VSHIP into your projects.
 
-[SSIMULACRA2](https://github.com/Line-fr/Vship/wiki/vship.SSIMULACRA2)
+## VSHIP Vapoursynth Plugin
 
-[GpuInfo](https://github.com/Line-fr/Vship/wiki/vship.GpuInfo)
+Name | Value
+--- | ---
+Namespace | `vship`
+ID | `com.lumen.vship`
 
-[Error Managment](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
+## Metrics
 
-vship namespace: `vship`
+VSHIP offers the following metrics for evaluating video:
 
-vship ID: `com.lumen.vship`
+* [Butteraugli](https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI)
+* [SSIMULACRA2](https://github.com/Line-fr/Vship/wiki/vship.SSIMULACRA2)
 
-### Note for Performance in VSHIP:
+## Utilities
 
-As of today, ROCm 6.3 brings a massive speed boost to vship SSIMU2 due to librairy load fixes. Nvidia does not have any way to get these fixes and remain with suboptimal performances.
+Below are some utilities to help ensure VSHIP runs without issues:
+
+* [GpuInfo](https://github.com/Line-fr/Vship/wiki/vship.GpuInfo)
+* [Error Management](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
