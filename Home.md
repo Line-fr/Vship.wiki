@@ -1,4 +1,4 @@
-### Vapoursynth-HIP
+# Vapoursynth-HIP
 
 Welcome to the Vapoursynth-HIP wiki, developers. Here you can find details on implementing VSHIP into your projects.
 
