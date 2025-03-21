@@ -1,25 +1,37 @@
-## Butteraugli Argument
+# Butteraugli
 
-### reference : vnode
+## Arguments
 
-Reference clip to get the butteraugli score to
+Name | Type | Required | Default
+--- | --- | --- | ---
+[reference][wiki-reference] | `vapoursynth.VideoNode` | Yes
+[distorted][wiki-distorted] | `vapoursynth.VideoNode` | Yes
+[intensity_multiplier][wiki-intensity_multiplier] | `float` | No | `80`
+[distmap][wiki-distmap] | `int` (`0`-`1`) | No | `0`
+[gpu_id][wiki-gpu_id] | `int` | No | `0`
 
-### distorted : vnode
+### reference
 
-Distorted clip to compare reference with.
-It must have the same length, the same width, the same height as the reference video.
+Reference clip to compare distorted clip to. Must be a [Vapoursynth VideoNode][vs-videonode].
 
-### intensity_multiplier : float (default = 80)
+### distorted
 
-luminosity of the target screen to get metric for in nits. A value of 203 is more common but 80 was chosen to be compliant with jxl
+Distorted clip to compare to reference clip with. It must be a [Vapoursynth VideoNode][vs-videonode] with the same length, width, and height as the reference clip.
 
-### distmap : 0|1 (default 0)
+### intensity_multiplier
 
-enables returning the diffmap for further processing. When distmap is off, the vnode returned is distorted (with extra props)
+Luminosity of the target screen in nits. A value of 203 is more common and recommended but 80 was chosen to remain compliant with the JXL Butteraugli implementation.
 
-`distmap = reference.vship.BUTTERAUGLI(distorted, distmap = 1)`
+### distmap
 
-distmap has the following type:
+When enabled (`1`), method returns the distmap. Otherwise, the method returns the distorted VideoNode. The distmap can be used for additional processing not offered by VSHIP. Below is an example where the method returns the distmap.
+
+```py
+# reference, distorted, and distmap are vapoursynth.VideoNode instances
+distmap = reference.vship.BUTTERAUGLI(distorted, distmap = 1)
+```
+
+`distmap` is a [Vapoursynth VideoNode][vs-videonode] with the following properties:
 
 ```
 VideoNode
@@ -30,32 +42,37 @@ VideoNode
         FPS: reference_fps
 ```
 
-Distmap will contain the extract props for getting the metrics value as usual.
+`distmap` will also contain the [Butteraugli return values][wiki-butteraugli-return-values].
 
-### gpu_id : integer (default = 0)
+### gpu_id
 
-This option allows to select the gpu to run vship on. It will perform the GPU Check functions as usual as described in the [Error Page](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
+ID of the GPU to run VSHIP on. It will perform the GPU Check functions as described in the [Error Management][wiki-error-management] page.
 
-## Butteraugli return value
+## Butteraugli Return Values
 
-As discussed before, it can be, depending on argument the distmap or the distorted vnode. But it will always come with 3 new props:
+The method will always return a [Vapoursynth VideoNode][vs-videonode] with the following properties on each individual [VideoFrame][vs-videoframe]: `_BUTTERAUGLI_2Norm`, `_BUTTERAUGLI_3Norm`, `_BUTTERAUGLI_INFNorm`. These values return regardless of the [`distmap`][wiki-distmap] argument value provided.
 
-`_BUTTERAUGLI_2Norm` `_BUTTERAUGLI_3Norm` `_BUTTERAUGLI_INFNorm`
-
-Accessible using `frame.props` as usual. These corresponds to what their name means:
-
-`_BUTTERAUGLI_2Norm` corresponds to the euclidian norm (norm 2) of the distmap
-
-`_BUTTERAUGLI_3Norm` corresponds to the norm 3 of the distmap
-
-`_BUTTERAUGLI_INFNorm` corresponds to the maximum value of the distmap
-
-They are all computed on the gpu no matter the arguments, you cannot disable computing one of them and this would bring no time gain anyway
+Name | Type | Description
+--- | --- | ---
+`_BUTTERAUGLI_2Norm` | `float` |  Euclidian norm (norm 2) of the distmap
+`_BUTTERAUGLI_3Norm` | `float` | Norm 3 of the distmap
+`_BUTTERAUGLI_INFNorm` | `float` | Maximum value of the distmap
 
 ## Performance Discussion
 
-Butteraugli is very intensive for the GPU and do not suffer from the weird bottleneck that SSIMU2 suffer from on Cuda and ROCm < 6.3
+Butteraugli does not suffer from bottlenecks that [SSIMULACRA2][wiki-ssimulacra2] suffers from on CUDA and on ROCm versions earlier than 6.3.
 
-Typical performance is about `80` fps on high end GPU and `20` fps on lower end GPU for 1080p. Or `18` fps on high end GPU for 4K
+### VRAM Consumption
 
-VRAM Consumption : `34 * 4 * width * height` Bytes per vapoursynth threads (Plane Buffer * sizeof(float) * width*height)
+VRAM consumption can be calculated using the following: `34 * 4 * width * height` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height`.
+
+[wiki-reference]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#reference
+[wiki-distorted]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#distorted
+[wiki-intensity_multiplier]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#intensity_multiplier
+[wiki-distmap]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#distmap
+[wiki-gpu_id]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#gpu_id
+[wiki-butteraugli-return-values]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#butteraugli-return-values
+[wiki-error-management]: https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment
+
+[vs-videonode]: https://www.vapoursynth.com/doc/pythonreference.html#VideoNode
+[vs-videoframe]: https://www.vapoursynth.com/doc/pythonreference.html#VideoFrame
