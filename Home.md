@@ -13,12 +13,12 @@ ID | `com.lumen.vship`
 
 VSHIP offers the following metrics for evaluating video:
 
-* [Butteraugli](https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI)
-* [SSIMULACRA2](https://github.com/Line-fr/Vship/wiki/vship.SSIMULACRA2)
+* [Butteraugli](https://github.com/Line-fr/Vship/wiki/BUTTERAUGLI)
+* [SSIMULACRA2](https://github.com/Line-fr/Vship/wiki/SSIMULACRA2)
 
 ## Utilities
 
 Below are some utilities to help ensure VSHIP runs without issues:
 
-* [GpuInfo](https://github.com/Line-fr/Vship/wiki/vship.GpuInfo)
+* [GpuInfo](https://github.com/Line-fr/Vship/wiki/GpuInfo)
 * [Error Management](https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment)
