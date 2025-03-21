@@ -4,11 +4,11 @@
 
 Name | Type | Required | Default
 --- | --- | --- | ---
-[reference][wiki-reference] | `vapoursynth.VideoNode` | Yes
-[distorted][wiki-distorted] | `vapoursynth.VideoNode` | Yes
-[intensity_multiplier][wiki-intensity_multiplier] | `float` | No | `80`
-[distmap][wiki-distmap] | `int` (`0`-`1`) | No | `0`
-[gpu_id][wiki-gpu_id] | `int` | No | `0`
+reference | `vapoursynth.VideoNode` | Yes
+distorted][wiki-distorted] | `vapoursynth.VideoNode` | Yes
+intensity_multiplier | `float` | No | `80`
+distmap | `int` (`0`-`1`) | No | `0`
+gpu_id | `int` | No | `0`
 
 ### reference
 
@@ -64,12 +64,6 @@ Name | Type | Description
 
 VRAM consumption can be calculated using the following: `34 * 4 * width * height` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height`.
 
-[wiki-reference]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#reference
-[wiki-distorted]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#distorted
-[wiki-intensity_multiplier]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#intensity_multiplier
-[wiki-distmap]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#distmap
-[wiki-gpu_id]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#gpu_id
-[wiki-butteraugli-return-values]: https://github.com/Line-fr/Vship/wiki/vship.BUTTERAUGLI.md#butteraugli-return-values
 [wiki-error-management]: https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment
 
 [vs-videonode]: https://www.vapoursynth.com/doc/pythonreference.html#VideoNode
