@@ -69,7 +69,7 @@ This error is not used and only serve to satisfy the compiler, making it seems l
 
 # Error Messages
 
-I stronly encourage you to go to [VshipExceptions.hpp](https://github.com/Line-fr/Vship/blob/main/src/util/VshipExceptions.hpp)
+I strongly encourage you to go to [VshipExceptions.hpp](https://github.com/Line-fr/Vship/blob/main/src/util/VshipExceptions.hpp)
 
 And check the errorMessage function.
 
