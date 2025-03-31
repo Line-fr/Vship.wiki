@@ -8,6 +8,7 @@ reference | `vapoursynth.VideoNode` | Yes
 distorted | `vapoursynth.VideoNode` | Yes
 intensity_multiplier | `float` | No | `80`
 distmap | `int` (`0`-`1`) | No | `0`
+numStream | `int` | No | core.num_threads
 gpu_id | `int` | No | `0`
 
 ### reference
@@ -43,6 +44,10 @@ VideoNode
 ```
 
 `distmap` will also contain the [Butteraugli return values][wiki-butteraugli-return-values].
+
+### numStream
+
+It corresponds to the number of concurrent frames running through the GPU at a time. Lowering it allows to control and lower the amount of VRAM consumed. By default, as much stream are created as there are vapoursynth threads. (which is the maximum amount, any higher will get lowered to this value)
 
 ### gpu_id
 
