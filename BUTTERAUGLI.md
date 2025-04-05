@@ -67,7 +67,7 @@ Name | Type | Description
 
 ### VRAM Consumption
 
-VRAM consumption can be calculated using the following: `34 * 4 * width * height` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height`.
+VRAM consumption can be calculated using the following: `31 * 4 * width * height` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height`.
 
 [wiki-error-management]: https://github.com/Line-fr/Vship/wiki/Vship-Error-Managment
 
