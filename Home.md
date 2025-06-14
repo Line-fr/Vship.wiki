@@ -9,6 +9,8 @@ Name | Value
 Namespace | `vship`
 ID | `com.lumen.vship`
 
+## [FFVship CLI Tool](https://github.com/Line-fr/Vship/wiki/FFVship)
+
 ## Metrics
 
 VSHIP offers the following metrics for evaluating video:
