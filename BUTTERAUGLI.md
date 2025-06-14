@@ -6,7 +6,7 @@ Name | Type | Required | Default
 --- | --- | --- | ---
 reference | `vapoursynth.VideoNode` | Yes
 distorted | `vapoursynth.VideoNode` | Yes
-intensity_multiplier | `float` | No | `80`
+intensity_multiplier | `float` | No | `203`
 distmap | `int` (`0`-`1`) | No | `0`
 numStream | `int` | No | core.num_threads
 gpu_id | `int` | No | `0`
@@ -21,7 +21,7 @@ Distorted clip to compare to reference clip with. It must be a [Vapoursynth Vide
 
 ### intensity_multiplier
 
-Luminosity of the target screen in nits. A value of 203 is more common and recommended but 80 was chosen to remain compliant with the JXL Butteraugli implementation.
+Luminosity of the target screen in nits.
 
 ### distmap
 
