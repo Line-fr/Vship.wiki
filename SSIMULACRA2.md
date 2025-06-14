@@ -29,10 +29,6 @@ ID of the GPU to run VSHIP on. It will perform the GPU Check functions as descri
 
 The method will always return a [Vapoursynth VideoNode][vs-videonode] with the following property on each individual [VideoFrame][vs-videoframe]: `_SSIMULACRA2`
 
-## Performance Discussion
-
-SSIMULACRA2 is not very computing intensive for the GPU and suffer from a weird library related bottleneck on Cuda and ROCm < 6.3
-
 ### VRAM Consumption
 
-VRAM consumption can be calculated using the following: `24 * 4 * width * height * 4/3` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height * 4/3`.
+VRAM consumption can be calculated using the following: `9 * 4 * width * height * 4/3` where width and height refer to the dimensions of the video. Bytes per Vapoursynth thread: `Plane Buffer * sizeof(float) * width * height * 4/3`.
