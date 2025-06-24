@@ -45,15 +45,19 @@ When specified, FFVship will compute metrics starting from frame --start up to -
 
 When source and encoded are not aligned, we may need to offset the computing window. How this work is that --start and --end are used to express which frames are going to be computed in the **Source**. encoded file is going to see --start+offset --end+offset encoded. Note that end and start are automatically truncated to match the length. Example:
 
+```
 --start 0 --end 5 --encoded-offset 1
 Source_frames : 0, 1, 2, 3
 Encoded_frames : 1, 2, 3, 4
+```
 
 Note that --start 0 --end 4 would have been equivalent there. It also accepts negative offsets
 
+```
 --start 0 --end 5 --encoded-offset -1
 Source_frames : 1, 2, 3, 4
 Encoded_frames : 0, 1, 2, 3
+```
 
 Note that --start 1 --end 5 would have given the same result here.
 
