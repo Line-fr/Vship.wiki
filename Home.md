@@ -11,6 +11,8 @@ ID | `com.lumen.vship`
 
 ## [FFVship CLI Tool](https://github.com/Line-fr/Vship/wiki/FFVship)
 
+* [Windows Compilation](https://github.com/Line-fr/Vship/wiki/FFVship-Windows-Compilation)
+
 ## Metrics
 
 VSHIP offers the following metrics for evaluating video:
