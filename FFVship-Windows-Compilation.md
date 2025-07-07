@@ -1,7 +1,7 @@
 ## Introduction
 
 Compiling FFVship on windows has been relatively complex due to lib placement not being known to compiler, zimg being non trivial to build and include files missing. As such, I upload below a dev kit containing pre compiled dependencies.
-[Windows_devkit.zip](https://github.com/user-attachments/files/20877581/Windows_devkit.zip)
+[Windows_devkit.zip](https://github.com/user-attachments/files/21105282/Windows_devkit.zip)
 
 ## Steps
 
