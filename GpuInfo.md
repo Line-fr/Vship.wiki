@@ -32,12 +32,10 @@ Here is the return format and all the infos that vship will give :
 ```
 Name: {GPU Name string}
 MultiProcessorCount: {multiprocessor count integer}
-ClockRate: {clockRate float} Ghz
 MaxSharedMemoryPerBlock: {Max Shared Memory Per Block integer} bytes
 WarpSize: {Warp Size integer}
 VRAMCapacity: {GPU VRAM Capacity float} GB
 MemoryBusWidth: {memory bus width integer} bits
-MemoryClockRate: {memory clock rate float} Ghz
 Integrated: {0|1}
 PassKernelCheck : {0|1}
 ```
