@@ -61,6 +61,13 @@ Encoded_frames : 0, 1, 2, 3
 
 Note that --start 1 --end 5 would have given the same result here.
 
+### --source-indices / --encoded-indices
+
+Allows to specify specific frames to compute metrics on. It is affected by start/every/encoded_offset but end is not taken into account. --source-indices can be specified alone and will apply to both source and encoded but --encoded-indices cannot be specified alone.
+
+example: --start 10 --every 2 --encoded-offset 1 --source-indices 13
+compare: frame 10+2*13 = 36 for source and frame 10+2*13+1 = 37 for encoded
+
 ### -t / -g
 
 -t corresponds to the number of decoding process used. It is recommended to increase this value to -t 2 or -t 3 if your CPU has too much cores for the decoding process to fully use it (if it not already saturating your GPU). -g correponds to the number of stream in the GPU, -g 3 is usually considered enough, it can be lowered to reduce VRAM or increased a bit to help the GPU parallelize frames better if it fails to being fully used.
@@ -68,6 +75,26 @@ Note that --start 1 --end 5 would have given the same result here.
 ### --gpu-id / --list-gpu
 
 --gpu-id allows to choose a GPU on the system if it has multiple GPUs. A list of GPUs detected on the system and their corresponding IDs can be obtained by running `FFVship --list-gpu`
+
+### --source-index / --encoded-index / --cache-index
+
+--source-index and --encoded-index specify path to read or write index.
+if only --cache-index is specified and not the path, it defaults to the path of the file + ".ffindex"
+
+it will first try to read it and compute again if it fails.
+it will then write the index to disk if it had to compute it again and --cache-index is specified.
+
+### --live-score-output
+
+This option allows to get the score in real time without any other parasitic output like the progress bar.
+This is only meant for usage in external scripts wanting to implement their own progress bar.
+The output in stdout possesses as a first line the number of frames to be computed on (which is also the number of lines that are going to come after this one).
+Each next line is in format : {subjective_frame_index} {score0} {score1} ...
+Frames can be given in the wrong order due to parallelism.
+
+### --version
+
+Returns the version of ffvship to check for functionalities and bugs as a dependency.
 
 ### --json
 
